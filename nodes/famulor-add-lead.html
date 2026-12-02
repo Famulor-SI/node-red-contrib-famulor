@@ -1,0 +1,76 @@
+<script type="text/javascript">
+    RED.nodes.registerType('famulor-add-lead', {
+        category: 'Famulor',
+        color: '#FFD8A8',
+        defaults: {
+            name: { value: '' },
+            famulor: { value: '', type: 'famulor-config', required: true },
+            campaignId: { value: '' },
+            phone: { value: '' },
+            leadName: { value: '' },
+            email: { value: '' },
+            customFields: { value: '' }
+        },
+        inputs: 1,
+        outputs: 1,
+        icon: 'famulor.png',
+        align: 'right',
+        paletteLabel: 'add lead',
+        label: function () { return this.name || 'Famulor add lead'; }
+    });
+</script>
+
+<script type="text/html" data-template-name="famulor-add-lead">
+    <div class="form-tips" style="margin-bottom:12px">
+        <b>Action:</b> adds leads to a campaign. If the campaign is running, the leads may be called automatically (consumes credits).
+    </div>
+    <div class="form-row">
+        <label for="node-input-famulor"><i class="fa fa-cog"></i> Famulor</label>
+        <input type="text" id="node-input-famulor">
+    </div>
+    <div class="form-row">
+        <label for="node-input-campaignId"><i class="fa fa-bullhorn"></i> Campaign ID</label>
+        <input type="text" id="node-input-campaignId" placeholder="UUID (or msg.campaign_id)">
+    </div>
+    <div class="form-row">
+        <label for="node-input-phone"><i class="fa fa-phone"></i> Phone</label>
+        <input type="text" id="node-input-phone" placeholder="+4915123456789 (or msg.payload.phone)">
+    </div>
+    <div class="form-row">
+        <label for="node-input-leadName">Lead name</label>
+        <input type="text" id="node-input-leadName" placeholder="optional">
+    </div>
+    <div class="form-row">
+        <label for="node-input-email">Email</label>
+        <input type="text" id="node-input-email" placeholder="optional">
+    </div>
+    <div class="form-row">
+        <label for="node-input-customFields">Custom fields</label>
+        <input type="text" id="node-input-customFields" placeholder='optional JSON, e.g. {"company":"Acme"}'>
+    </div>
+    <div class="form-row">
+        <label for="node-input-name"><i class="fa fa-tag"></i> Name</label>
+        <input type="text" id="node-input-name" placeholder="Name">
+    </div>
+</script>
+
+<script type="text/html" data-help-name="famulor-add-lead">
+    <p><b>Action.</b> Adds a lead to a Famulor campaign (<code>POST /campaigns/{id}/leads</code>).
+        If the campaign is running, the lead may be called automatically and consume credits.</p>
+    <h3>Inputs</h3>
+    <dl class="message-properties">
+        <dt>campaign_id <span class="property-type">string</span></dt>
+        <dd>Campaign UUID (<code>msg.campaign_id</code>, <code>msg.payload.campaign_id</code> or the node setting).</dd>
+        <dt>payload <span class="property-type">object | array | string</span></dt>
+        <dd>A lead <code>{"phone":"+49...","name":"...","email":"...","custom_fields":{...}}</code>,
+            a phone number string, or an <b>array</b> of up to 1000 lead objects for a bulk import.
+            Missing fields fall back to the node settings.</dd>
+    </dl>
+    <h3>Outputs</h3>
+    <dl class="message-properties">
+        <dt>payload <span class="property-type">object | array</span></dt>
+        <dd>The created lead, or the list of created leads for a bulk import.</dd>
+        <dt>famulor.meta <span class="property-type">object</span></dt>
+        <dd>For bulk imports: <code>created</code>, <code>dnc_flagged</code>, <code>invalid</code>.</dd>
+    </dl>
+</script>

@@ -1,0 +1,53 @@
+<script type="text/javascript">
+    RED.nodes.registerType('famulor-assistants', {
+        category: 'Famulor',
+        color: '#1FD5FA',
+        defaults: {
+            name: { value: '' },
+            famulor: { value: '', type: 'famulor-config', required: true },
+            limit: { value: 50, validate: RED.validators.number(true) },
+            offset: { value: 0, validate: RED.validators.number(true) }
+        },
+        inputs: 1,
+        outputs: 1,
+        icon: 'famulor.png',
+        paletteLabel: 'assistants',
+        label: function () { return this.name || 'Famulor assistants'; }
+    });
+</script>
+
+<script type="text/html" data-template-name="famulor-assistants">
+    <div class="form-row">
+        <label for="node-input-famulor"><i class="fa fa-cog"></i> Famulor</label>
+        <input type="text" id="node-input-famulor">
+    </div>
+    <div class="form-row">
+        <label for="node-input-limit"><i class="fa fa-list-ol"></i> Limit</label>
+        <input type="number" id="node-input-limit" min="1" max="200" style="width:80px">
+        <label for="node-input-offset" style="margin-left:20px; width:auto">Offset</label>
+        <input type="number" id="node-input-offset" min="0" style="width:80px">
+    </div>
+    <div class="form-row">
+        <label for="node-input-name"><i class="fa fa-tag"></i> Name</label>
+        <input type="text" id="node-input-name" placeholder="Name">
+    </div>
+</script>
+
+<script type="text/html" data-help-name="famulor-assistants">
+    <p>Lists the AI voice assistants of your Famulor workspace (read-only, <code>GET /assistants</code>).</p>
+    <h3>Inputs</h3>
+    <dl class="message-properties">
+        <dt class="optional">limit <span class="property-type">number</span></dt>
+        <dd>Page size 1&ndash;200 (default 50). Overrides the node setting.</dd>
+        <dt class="optional">offset <span class="property-type">number</span></dt>
+        <dd>Number of items to skip.</dd>
+    </dl>
+    <h3>Outputs</h3>
+    <dl class="message-properties">
+        <dt>payload <span class="property-type">array</span></dt>
+        <dd>Assistant objects (<code>id</code>, <code>name</code>, <code>is_active</code>, ...).</dd>
+        <dt>famulor.meta <span class="property-type">object</span></dt>
+        <dd>Response meta, e.g. <code>pagination.total</code>.</dd>
+    </dl>
+    <p>Errors are reported to Catch nodes; <code>msg.statusCode</code> carries the HTTP status if any.</p>
+</script>

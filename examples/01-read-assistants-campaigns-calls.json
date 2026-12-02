@@ -1,0 +1,255 @@
+[
+  {
+    "id": "fam_read_tab",
+    "type": "tab",
+    "label": "Famulor: read",
+    "disabled": false,
+    "info": ""
+  },
+  {
+    "id": "famulor_cfg",
+    "type": "famulor-config",
+    "name": "Famulor",
+    "baseUrl": "https://app.famulor.io/api/v1",
+    "timeout": 30
+  },
+  {
+    "id": "c1",
+    "type": "comment",
+    "z": "fam_read_tab",
+    "name": "Read-only examples. Open the Famulor config node and paste your API key (fam_...).",
+    "info": "Create an API key in Famulor under Settings -> API Keys (https://app.famulor.io).",
+    "x": 330,
+    "y": 40,
+    "wires": []
+  },
+  {
+    "id": "i1",
+    "type": "inject",
+    "z": "fam_read_tab",
+    "name": "list assistants",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "",
+    "payloadType": "date",
+    "x": 140,
+    "y": 100,
+    "wires": [
+      [
+        "a1"
+      ]
+    ]
+  },
+  {
+    "id": "a1",
+    "type": "famulor-assistants",
+    "z": "fam_read_tab",
+    "name": "",
+    "famulor": "famulor_cfg",
+    "limit": 50,
+    "offset": 0,
+    "x": 350,
+    "y": 100,
+    "wires": [
+      [
+        "d1"
+      ]
+    ]
+  },
+  {
+    "id": "i2",
+    "type": "inject",
+    "z": "fam_read_tab",
+    "name": "list running campaigns",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "",
+    "payloadType": "date",
+    "x": 160,
+    "y": 160,
+    "wires": [
+      [
+        "p1"
+      ]
+    ]
+  },
+  {
+    "id": "p1",
+    "type": "famulor-campaigns",
+    "z": "fam_read_tab",
+    "name": "",
+    "famulor": "famulor_cfg",
+    "status": "running",
+    "limit": 50,
+    "offset": 0,
+    "x": 380,
+    "y": 160,
+    "wires": [
+      [
+        "d1"
+      ]
+    ]
+  },
+  {
+    "id": "i3",
+    "type": "inject",
+    "z": "fam_read_tab",
+    "name": "last 10 completed calls",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "",
+    "payloadType": "date",
+    "x": 160,
+    "y": 220,
+    "wires": [
+      [
+        "k1"
+      ]
+    ]
+  },
+  {
+    "id": "k1",
+    "type": "famulor-calls",
+    "z": "fam_read_tab",
+    "name": "",
+    "famulor": "famulor_cfg",
+    "operation": "list",
+    "callId": "",
+    "assistantId": "",
+    "campaignId": "",
+    "status": "completed",
+    "direction": "",
+    "limit": 10,
+    "offset": 0,
+    "x": 380,
+    "y": 220,
+    "wires": [
+      [
+        "s1",
+        "d1"
+      ]
+    ]
+  },
+  {
+    "id": "s1",
+    "type": "change",
+    "z": "fam_read_tab",
+    "name": "first call id",
+    "rules": [
+      {
+        "t": "set",
+        "p": "call_id",
+        "pt": "msg",
+        "to": "payload[0].id",
+        "tot": "msg"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "from": "",
+    "to": "",
+    "reg": false,
+    "x": 580,
+    "y": 280,
+    "wires": [
+      [
+        "k2"
+      ]
+    ]
+  },
+  {
+    "id": "k2",
+    "type": "famulor-calls",
+    "z": "fam_read_tab",
+    "name": "get call details",
+    "famulor": "famulor_cfg",
+    "operation": "get",
+    "callId": "",
+    "assistantId": "",
+    "campaignId": "",
+    "status": "",
+    "direction": "",
+    "limit": 50,
+    "offset": 0,
+    "x": 790,
+    "y": 280,
+    "wires": [
+      [
+        "d1"
+      ]
+    ]
+  },
+  {
+    "id": "d1",
+    "type": "debug",
+    "z": "fam_read_tab",
+    "name": "result",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "true",
+    "targetType": "full",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 1000,
+    "y": 160,
+    "wires": []
+  },
+  {
+    "id": "e1",
+    "type": "catch",
+    "z": "fam_read_tab",
+    "name": "Famulor errors",
+    "scope": null,
+    "uncaught": false,
+    "x": 140,
+    "y": 360,
+    "wires": [
+      [
+        "d2"
+      ]
+    ]
+  },
+  {
+    "id": "d2",
+    "type": "debug",
+    "z": "fam_read_tab",
+    "name": "Famulor error",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "true",
+    "targetType": "full",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 350,
+    "y": 360,
+    "wires": []
+  }
+]

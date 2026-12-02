@@ -1,0 +1,116 @@
+<script type="text/javascript">
+    RED.nodes.registerType('famulor-calls', {
+        category: 'Famulor',
+        color: '#1FD5FA',
+        defaults: {
+            name: { value: '' },
+            famulor: { value: '', type: 'famulor-config', required: true },
+            operation: { value: 'list' },
+            callId: { value: '' },
+            assistantId: { value: '' },
+            campaignId: { value: '' },
+            status: { value: '' },
+            direction: { value: '' },
+            limit: { value: 50, validate: RED.validators.number(true) },
+            offset: { value: 0, validate: RED.validators.number(true) }
+        },
+        inputs: 1,
+        outputs: 1,
+        icon: 'famulor.png',
+        paletteLabel: 'calls',
+        label: function () {
+            return this.name || (this.operation === 'get' ? 'Famulor get call' : 'Famulor calls');
+        },
+        oneditprepare: function () {
+            $('#node-input-operation').on('change', function () {
+                const get = $(this).val() === 'get';
+                $('.famulor-calls-get').toggle(get);
+                $('.famulor-calls-list').toggle(!get);
+            }).trigger('change');
+        }
+    });
+</script>
+
+<script type="text/html" data-template-name="famulor-calls">
+    <div class="form-row">
+        <label for="node-input-famulor"><i class="fa fa-cog"></i> Famulor</label>
+        <input type="text" id="node-input-famulor">
+    </div>
+    <div class="form-row">
+        <label for="node-input-operation"><i class="fa fa-wrench"></i> Operation</label>
+        <select id="node-input-operation">
+            <option value="list">List calls</option>
+            <option value="get">Get one call by ID</option>
+        </select>
+    </div>
+    <div class="form-row famulor-calls-get">
+        <label for="node-input-callId"><i class="fa fa-phone"></i> Call ID</label>
+        <input type="text" id="node-input-callId" placeholder="UUID, or msg.call_id / msg.payload.id">
+    </div>
+    <div class="form-row famulor-calls-list">
+        <label for="node-input-assistantId">Assistant ID</label>
+        <input type="text" id="node-input-assistantId" placeholder="optional UUID filter">
+    </div>
+    <div class="form-row famulor-calls-list">
+        <label for="node-input-campaignId">Campaign ID</label>
+        <input type="text" id="node-input-campaignId" placeholder="optional UUID filter">
+    </div>
+    <div class="form-row famulor-calls-list">
+        <label for="node-input-status">Status</label>
+        <select id="node-input-status">
+            <option value="">any</option>
+            <option value="queued">queued</option>
+            <option value="ringing">ringing</option>
+            <option value="in_progress">in_progress</option>
+            <option value="completed">completed</option>
+            <option value="failed">failed</option>
+            <option value="no_answer">no_answer</option>
+            <option value="busy">busy</option>
+        </select>
+    </div>
+    <div class="form-row famulor-calls-list">
+        <label for="node-input-direction">Direction</label>
+        <select id="node-input-direction">
+            <option value="">any</option>
+            <option value="inbound">inbound</option>
+            <option value="outbound">outbound</option>
+            <option value="web">web</option>
+        </select>
+    </div>
+    <div class="form-row famulor-calls-list">
+        <label for="node-input-limit"><i class="fa fa-list-ol"></i> Limit</label>
+        <input type="number" id="node-input-limit" min="1" max="200" style="width:80px">
+        <label for="node-input-offset" style="margin-left:20px; width:auto">Offset</label>
+        <input type="number" id="node-input-offset" min="0" style="width:80px">
+    </div>
+    <div class="form-row">
+        <label for="node-input-name"><i class="fa fa-tag"></i> Name</label>
+        <input type="text" id="node-input-name" placeholder="Name">
+    </div>
+</script>
+
+<script type="text/html" data-help-name="famulor-calls">
+    <p>Lists Famulor calls (<code>GET /calls</code>) or reads one call with summary, analysis and transcript (<code>GET /calls/{id}</code>). Read-only.</p>
+    <h3>Inputs</h3>
+    <dl class="message-properties">
+        <dt class="optional">operation <span class="property-type">string</span></dt>
+        <dd><code>list</code> or <code>get</code>. Overrides the node setting.</dd>
+        <dt class="optional">call_id <span class="property-type">string</span></dt>
+        <dd>Call UUID for <code>get</code>. Also read from <code>msg.payload.id</code>, <code>msg.payload.call_id</code> or a string <code>msg.payload</code>.</dd>
+        <dt class="optional">assistant_id, campaign_id <span class="property-type">string</span></dt>
+        <dd>UUID filters for <code>list</code>.</dd>
+        <dt class="optional">status <span class="property-type">string</span></dt>
+        <dd><code>queued</code>, <code>ringing</code>, <code>in_progress</code>, <code>completed</code>, <code>failed</code>, <code>no_answer</code>, <code>busy</code>.</dd>
+        <dt class="optional">direction <span class="property-type">string</span></dt>
+        <dd><code>inbound</code>, <code>outbound</code> or <code>web</code>.</dd>
+        <dt class="optional">limit, offset <span class="property-type">number</span></dt>
+        <dd>Paging (limit 1&ndash;200, default 50).</dd>
+    </dl>
+    <h3>Outputs</h3>
+    <dl class="message-properties">
+        <dt>payload <span class="property-type">array | object</span></dt>
+        <dd>List of calls, or the single call object.</dd>
+        <dt>famulor.meta <span class="property-type">object</span></dt>
+        <dd>Response meta, e.g. <code>pagination.total</code>.</dd>
+    </dl>
+</script>

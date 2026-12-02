@@ -1,0 +1,120 @@
+[
+  {
+    "id": "fam_call_tab",
+    "type": "tab",
+    "label": "Famulor: outbound call",
+    "disabled": false,
+    "info": ""
+  },
+  {
+    "id": "famulor_cfg",
+    "type": "famulor-config",
+    "name": "Famulor",
+    "baseUrl": "https://app.famulor.io/api/v1",
+    "timeout": 30
+  },
+  {
+    "id": "c2",
+    "type": "comment",
+    "z": "fam_call_tab",
+    "name": "WARNING: the outbound call node places REAL phone calls and consumes credits.",
+    "info": "Replace assistant_id and to_number, then tick 'I understand this node places real phone calls' in the node settings. Until then the node refuses to run.",
+    "x": 420,
+    "y": 40,
+    "wires": []
+  },
+  {
+    "id": "i4",
+    "type": "inject",
+    "z": "fam_call_tab",
+    "name": "call +49...",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "{\"assistant_id\": \"00000000-0000-4000-8000-000000000000\", \"to_number\": \"+4915123456789\", \"variables\": {\"customer_name\": \"Max\"}, \"lead\": {\"name\": \"Max Mustermann\"}}",
+    "payloadType": "json",
+    "x": 130,
+    "y": 100,
+    "wires": [
+      [
+        "o1"
+      ]
+    ]
+  },
+  {
+    "id": "o1",
+    "type": "famulor-outbound-call",
+    "z": "fam_call_tab",
+    "name": "",
+    "famulor": "famulor_cfg",
+    "assistantId": "",
+    "toNumber": "",
+    "phoneNumberId": "",
+    "variables": "",
+    "lead": "",
+    "confirm": false,
+    "x": 370,
+    "y": 100,
+    "wires": [
+      [
+        "d3"
+      ]
+    ]
+  },
+  {
+    "id": "d3",
+    "type": "debug",
+    "z": "fam_call_tab",
+    "name": "queued call",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "true",
+    "targetType": "full",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 600,
+    "y": 100,
+    "wires": []
+  },
+  {
+    "id": "e2",
+    "type": "catch",
+    "z": "fam_call_tab",
+    "name": "Famulor errors",
+    "scope": null,
+    "uncaught": false,
+    "x": 130,
+    "y": 180,
+    "wires": [
+      [
+        "d4"
+      ]
+    ]
+  },
+  {
+    "id": "d4",
+    "type": "debug",
+    "z": "fam_call_tab",
+    "name": "Famulor error",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "true",
+    "targetType": "full",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 340,
+    "y": 180,
+    "wires": []
+  }
+]

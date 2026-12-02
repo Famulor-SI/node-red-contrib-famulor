@@ -1,0 +1,112 @@
+[
+  {
+    "id": "fam_hook_tab",
+    "type": "tab",
+    "label": "Famulor: call.completed webhook",
+    "disabled": false,
+    "info": ""
+  },
+  {
+    "id": "c4",
+    "type": "comment",
+    "z": "fam_hook_tab",
+    "name": "Receive call.completed webhooks",
+    "info": "1. Expose Node-RED via HTTPS (e.g. reverse proxy).\n2. In Famulor open the assistant -> Settings -> Automations -> Call completed -> Webhook, and enter https://<your-node-red>/famulor/call-completed\n3. Use 'Send test' to try it.\n\nThe per-assistant URL is unsigned; protect the endpoint (secret path, reverse-proxy auth, IP allow-list).",
+    "x": 200,
+    "y": 40,
+    "wires": []
+  },
+  {
+    "id": "h1",
+    "type": "http in",
+    "z": "fam_hook_tab",
+    "name": "Famulor call.completed",
+    "url": "/famulor/call-completed",
+    "method": "post",
+    "upload": false,
+    "swaggerDoc": "",
+    "x": 160,
+    "y": 100,
+    "wires": [
+      [
+        "r0",
+        "f1"
+      ]
+    ]
+  },
+  {
+    "id": "r0",
+    "type": "change",
+    "z": "fam_hook_tab",
+    "name": "ack",
+    "rules": [
+      {
+        "t": "set",
+        "p": "payload",
+        "pt": "msg",
+        "to": "{\"ok\":true}",
+        "tot": "json"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "from": "",
+    "to": "",
+    "reg": false,
+    "x": 390,
+    "y": 60,
+    "wires": [
+      [
+        "r1"
+      ]
+    ]
+  },
+  {
+    "id": "r1",
+    "type": "http response",
+    "z": "fam_hook_tab",
+    "name": "200 OK",
+    "statusCode": "200",
+    "headers": {},
+    "x": 560,
+    "y": 60,
+    "wires": []
+  },
+  {
+    "id": "f1",
+    "type": "function",
+    "z": "fam_hook_tab",
+    "name": "pick call fields",
+    "func": "// Famulor sends the assistant's call.completed webhook as JSON (POST).\n// See https://docs.famulor.io/api-v1/webhooks/post-call for all fields.\nconst p = msg.payload || {};\nmsg.call = {\n    id: p.id,\n    status: p.status,\n    duration: p.duration,\n    customer_phone: p.customer_phone,\n    extracted_variables: p.extracted_variables,\n    transcript: p.transcript\n};\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 400,
+    "y": 140,
+    "wires": [
+      [
+        "d7"
+      ]
+    ]
+  },
+  {
+    "id": "d7",
+    "type": "debug",
+    "z": "fam_hook_tab",
+    "name": "call completed",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "true",
+    "targetType": "full",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 620,
+    "y": 140,
+    "wires": []
+  }
+]

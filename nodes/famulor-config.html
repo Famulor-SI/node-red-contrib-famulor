@@ -1,0 +1,50 @@
+<script type="text/javascript">
+    RED.nodes.registerType('famulor-config', {
+        category: 'config',
+        defaults: {
+            name: { value: '' },
+            baseUrl: { value: 'https://app.famulor.io/api/v1', required: true, validate: RED.validators.regex(/^https?:\/\/.+/) },
+            timeout: { value: 30, required: true, validate: RED.validators.number() }
+        },
+        credentials: {
+            apiKey: { type: 'password' }
+        },
+        label: function () {
+            return this.name || 'Famulor';
+        }
+    });
+</script>
+
+<script type="text/html" data-template-name="famulor-config">
+    <div class="form-row">
+        <label for="node-config-input-name"><i class="fa fa-tag"></i> Name</label>
+        <input type="text" id="node-config-input-name" placeholder="Famulor">
+    </div>
+    <div class="form-row">
+        <label for="node-config-input-apiKey"><i class="fa fa-key"></i> API key</label>
+        <input type="password" id="node-config-input-apiKey" placeholder="fam_...">
+    </div>
+    <div class="form-row">
+        <label for="node-config-input-baseUrl"><i class="fa fa-globe"></i> Base URL</label>
+        <input type="text" id="node-config-input-baseUrl" placeholder="https://app.famulor.io/api/v1">
+    </div>
+    <div class="form-row">
+        <label for="node-config-input-timeout"><i class="fa fa-clock-o"></i> Timeout (s)</label>
+        <input type="number" id="node-config-input-timeout" min="1" max="120" style="width:80px">
+    </div>
+</script>
+
+<script type="text/html" data-help-name="famulor-config">
+    <p>Connection to the <a href="https://app.famulor.io" target="_blank">Famulor</a> public API v1.</p>
+    <h3>Properties</h3>
+    <dl class="message-properties">
+        <dt>API key <span class="property-type">credential</span></dt>
+        <dd>Famulor API key (starts with <code>fam_</code>), created in Famulor under <b>Settings &rarr; API Keys</b>.
+            It is stored encrypted in the Node-RED credentials file and sent as <code>Authorization: Bearer &lt;key&gt;</code>.</dd>
+        <dt>Base URL <span class="property-type">string</span></dt>
+        <dd>Default <code>https://app.famulor.io/api/v1</code>. White-label tenants use <code>https://&lt;your-domain&gt;/api/v1</code>.</dd>
+        <dt>Timeout <span class="property-type">number</span></dt>
+        <dd>HTTP timeout in seconds (1&ndash;120, default 30).</dd>
+    </dl>
+    <p>REST access requires API Access on your Famulor plan; otherwise requests return <code>403</code>.</p>
+</script>

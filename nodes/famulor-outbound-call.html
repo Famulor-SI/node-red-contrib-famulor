@@ -1,0 +1,86 @@
+<script type="text/javascript">
+    RED.nodes.registerType('famulor-outbound-call', {
+        category: 'Famulor',
+        color: '#FFB3A7',
+        defaults: {
+            name: { value: '' },
+            famulor: { value: '', type: 'famulor-config', required: true },
+            assistantId: { value: '' },
+            toNumber: { value: '' },
+            phoneNumberId: { value: '' },
+            variables: { value: '' },
+            lead: { value: '' },
+            confirm: { value: false }
+        },
+        inputs: 1,
+        outputs: 1,
+        icon: 'famulor.png',
+        align: 'right',
+        paletteLabel: 'outbound call',
+        label: function () { return this.name || 'Famulor outbound call (REAL)'; }
+    });
+</script>
+
+<script type="text/html" data-template-name="famulor-outbound-call">
+    <div class="form-tips" style="margin-bottom:12px; border-color:#d9534f">
+        <b>Warning:</b> every message that reaches this node starts a <b>real phone call</b> through Famulor and consumes credits.
+    </div>
+    <div class="form-row">
+        <label for="node-input-famulor"><i class="fa fa-cog"></i> Famulor</label>
+        <input type="text" id="node-input-famulor">
+    </div>
+    <div class="form-row">
+        <label for="node-input-assistantId"><i class="fa fa-user"></i> Assistant ID</label>
+        <input type="text" id="node-input-assistantId" placeholder="UUID (or msg.payload.assistant_id)">
+    </div>
+    <div class="form-row">
+        <label for="node-input-toNumber"><i class="fa fa-phone"></i> To number</label>
+        <input type="text" id="node-input-toNumber" placeholder="+4915123456789 (or msg.payload.to_number)">
+    </div>
+    <div class="form-row">
+        <label for="node-input-phoneNumberId">Caller ID</label>
+        <input type="text" id="node-input-phoneNumberId" placeholder="optional phone_number_id (UUID)">
+    </div>
+    <div class="form-row">
+        <label for="node-input-variables">Variables</label>
+        <input type="text" id="node-input-variables" placeholder='optional JSON, e.g. {"customer_name":"Max"}'>
+    </div>
+    <div class="form-row">
+        <label for="node-input-lead">Lead</label>
+        <input type="text" id="node-input-lead" placeholder='optional JSON, e.g. {"name":"Jane Doe"}'>
+    </div>
+    <div class="form-row">
+        <label for="node-input-confirm" style="width:auto">
+            <input type="checkbox" id="node-input-confirm" style="width:auto; vertical-align:top">
+            I understand this node places real phone calls
+        </label>
+    </div>
+    <div class="form-row">
+        <label for="node-input-name"><i class="fa fa-tag"></i> Name</label>
+        <input type="text" id="node-input-name" placeholder="Name">
+    </div>
+</script>
+
+<script type="text/html" data-help-name="famulor-outbound-call">
+    <p><b>Action &ndash; places a REAL phone call.</b> Starts an outbound call with a Famulor AI assistant (<code>POST /calls</code>).
+        The call is dialed immediately and consumes Famulor credits. The node does nothing until
+        <i>I understand this node places real phone calls</i> is ticked.</p>
+    <h3>Inputs</h3>
+    <dl class="message-properties">
+        <dt>payload.assistant_id <span class="property-type">string</span></dt>
+        <dd>Assistant UUID (must be active). Falls back to <code>msg.assistant_id</code>, then the node setting.</dd>
+        <dt>payload.to_number <span class="property-type">string</span></dt>
+        <dd>Destination in E.164, e.g. <code>+4915123456789</code>. A string <code>msg.payload</code> or <code>msg.to_number</code> also works.</dd>
+        <dt class="optional">payload.phone_number_id <span class="property-type">string</span></dt>
+        <dd>Explicit caller ID (one of your phone numbers). Defaults to the assistant's number.</dd>
+        <dt class="optional">payload.variables <span class="property-type">object</span></dt>
+        <dd>Per-call variables. Keys: lowercase letters, digits, underscores (max 64); values text (max 2000), number or boolean.</dd>
+        <dt class="optional">payload.lead <span class="property-type">object</span></dt>
+        <dd>Contact context, e.g. <code>{"name":"Jane Doe","company":"Acme"}</code>.</dd>
+    </dl>
+    <h3>Outputs</h3>
+    <dl class="message-properties">
+        <dt>payload <span class="property-type">object</span></dt>
+        <dd>The created call (status <code>queued</code>). Poll it with the <i>calls</i> node (operation <code>get</code>) or receive the result via the assistant's <code>call.completed</code> webhook.</dd>
+    </dl>
+</script>
