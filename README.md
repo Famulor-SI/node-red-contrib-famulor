@@ -2,7 +2,9 @@
 
 <img src="nodes/icons/famulor.png" width="40" alt="Famulor" align="right">
 
-[Node-RED](https://nodered.org) nodes for [Famulor](https://www.famulor.io) AI voice agents.
+[Node-RED](https://nodered.org) nodes for [Famulor](https://www.famulor.io) – AgentOS: One AI agent. Every channel.
+Famulor builds AI native business agents for customer communication; voice is one channel of several.
+These nodes connect your flows to the voice side of your Famulor agents.
 List your assistants, campaigns and calls, read call details (summary, analysis, transcript),
 start outbound calls and add leads to campaigns via the
 [Famulor public API v1](https://docs.famulor.io).
@@ -111,7 +113,7 @@ Import them via **Menu → Import → Examples → node-red-contrib-famulor**, o
 - `04-call-completed-webhook.json` – receive the assistant's `call.completed` webhook with **http in** at
   `POST /famulor/call-completed`. Enter `https://<your-node-red>/famulor/call-completed` in Famulor under
   **Assistant → Settings → Automations → Call completed → Webhook** and use *Send test*. This per-assistant URL is
-  unsigned, so protect the endpoint (secret path, reverse-proxy auth). Payload fields:
+  unsigned, so protect the endpoint (secret path, reverse-proxy auth). Payload fields (the call `id` is a string/UUID in API v1, do not treat it as a number):
   [docs.famulor.io/api-v1/webhooks/post-call](https://docs.famulor.io/api-v1/webhooks/post-call).
 
 ## Development
@@ -129,6 +131,8 @@ The live suite only lists assistants, campaigns and calls and reads one call; an
 - Famulor app: [app.famulor.io](https://app.famulor.io)
 - Website: [famulor.io](https://www.famulor.io)
 - API docs: [docs.famulor.io](https://docs.famulor.io)
+- More from Famulor: [Famulor-Skill](https://github.com/Famulor-SI/Famulor-Skill), [Famulor-MCP](https://github.com/Famulor-SI/Famulor-MCP), [famulor-python](https://github.com/Famulor-SI/famulor-python) (`pip install famulor`)
+- Issues: [Famulor-SI/node-red-contrib-famulor](https://github.com/Famulor-SI/node-red-contrib-famulor/issues)
 
 ## License
 

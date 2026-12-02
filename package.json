@@ -9,16 +9,18 @@
     "test:all": "npm test && npm run test:live"
   },
   "keywords": [
-    "node-red",
-    "famulor",
-    "voice ai",
+    "agentos",
+    "ai agents",
     "ai voice agent",
-    "phone",
-    "outbound calls",
     "call center",
-    "telephony"
+    "famulor",
+    "node-red",
+    "outbound calls",
+    "phone",
+    "telephony",
+    "voice ai"
   ],
-  "author": "famulor",
+  "author": "Famulor <https://www.famulor.io>",
   "license": "MIT",
   "homepage": "https://www.famulor.io",
   "engines": {
@@ -48,5 +50,12 @@
     "node-red": "^4.1.18",
     "node-red-node-test-helper": "^0.3.6",
     "should": "^13.2.3"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Famulor-SI/node-red-contrib-famulor.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Famulor-SI/node-red-contrib-famulor/issues"
   }
 }
