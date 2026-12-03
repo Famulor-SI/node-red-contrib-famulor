@@ -11,6 +11,10 @@ start outbound calls and add leads to campaigns via the
 
 Get your workspace and API key at **[app.famulor.io](https://app.famulor.io)**.
 
+## Run the read-only example first
+
+[Install the package](#installation), configure your workspace API key, then import the first flow from [Example flows](#example-flows). It lists assistants, campaigns and recent calls without placing a call. Confirm the connection works before using a flow with outbound actions.
+
 ## Nodes
 
 | Node | Kind | API |
